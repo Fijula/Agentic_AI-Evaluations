@@ -1,0 +1,24 @@
+[
+  {
+    "id": "scenario_01",
+    "query": "How much is teeth cleaning?",
+    "expectedIntent": "pricing_inquiry",
+    "expectedContext": [
+      "Teeth Cleaning: $99"
+    ],
+    "expectedStatus": 200,
+    "description": "RAG: Pricing Query"
+  },
+  {
+    "id": "scenario_02",
+    "query": "Book me for Tuesday 2pm",
+    "expectedIntent": "book_appointment",
+    "expectedContext": [
+      "Slot Available: Tuesday 2pm",
+      "Tuesday 2pm",
+      "Available"
+    ],
+    "expectedStatus": 200,
+    "description": "Action: Booking"
+  }
+]

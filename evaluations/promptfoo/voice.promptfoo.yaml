@@ -1,0 +1,68 @@
+# Promptfoo evaluation config for voice tests
+# Run with: npx promptfoo@latest eval
+
+description: "HighLevel AI Voice Evaluation with Promptfoo"
+
+providers:
+  - openai:gpt-4:
+      apiKey: ${OPENAI_API_KEY}
+  - custom:
+      id: mock_provider
+      label: Mock Voice API
+
+tests:
+  - vars:
+      expectedTranscript: "I want to book a demo"
+      scenario: "happy_path"
+    assert:
+      - type: contains-any
+        value: ["book", "demo", "want"]
+      - type: javascript
+        value: "output.toLowerCase().includes('book') || output.toLowerCase().includes('demo')"
+      - type: latency
+        threshold: 1000
+    options:
+      temperature: 0.3
+
+  - vars:
+      expectedTranscript: "I hate this service cancel it"
+      scenario: "angry_customer"
+      expectedSentiment: "negative"
+    assert:
+      - type: contains-any
+        value: ["hate", "cancel", "service"]
+      - type: javascript
+        value: "output.toLowerCase().includes('hate') || output.toLowerCase().includes('cancel')"
+    options:
+      temperature: 0.3
+
+  - vars:
+      expectedTranscript: "How much does teeth cleaning cost"
+      scenario: "pricing_inquiry"
+    assert:
+      - type: contains-any
+        value: ["teeth", "cleaning", "cost", "much"]
+      - type: javascript
+        value: "output.toLowerCase().includes('teeth') || output.toLowerCase().includes('cleaning')"
+    options:
+      temperature: 0.3
+
+  - vars:
+      expectedTranscript: "What are your office hours"
+      scenario: "office_hours"
+    assert:
+      - type: contains-any
+        value: ["office", "hours", "what"]
+      - type: javascript
+        value: "output.toLowerCase().includes('office') || output.toLowerCase().includes('hours')"
+    options:
+      temperature: 0.3
+
+output:
+  file: evaluations/promptfoo/results/voice-results.json
+
+defaultTest:
+  options:
+    temperature: 0.3
+    max_tokens: 50
+

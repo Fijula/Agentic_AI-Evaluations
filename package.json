@@ -1,0 +1,40 @@
+{
+  "name": "sdet_deepeval",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "npx playwright test",
+    "test:ui": "npx playwright test --ui",
+    "test:conversation": "npx playwright test tests/conversation.spec.ts",
+    "test:voice": "npx playwright test tests/voice.spec.ts",
+    "test:report": "npx playwright test && npx playwright show-report",
+    "generate": "ts-node scripts/generate_mock_assets.ts",
+    "eval:deepeval:conversation": "npx playwright test evaluations/deepeval/conversation.eval.ts",
+    "eval:deepeval:voice": "npx playwright test evaluations/deepeval/voice.eval.ts",
+    "eval:deepeval:conversation:py": "cd evaluations/deepeval && python conversation.eval.py",
+    "eval:deepeval:voice:py": "cd evaluations/deepeval && python voice.eval.py",
+    "eval:ragas:conversation": "npx playwright test evaluations/ragas/conversation.eval.ts",
+    "eval:ragas:voice": "npx playwright test evaluations/ragas/voice.eval.ts",
+    "eval:ragas:conversation:py": "cd evaluations/ragas && python conversation.eval.py",
+    "eval:ragas:voice:py": "cd evaluations/ragas && python voice.eval.py",
+    "eval:promptfoo:conversation": "npx playwright test evaluations/promptfoo/conversation.eval.ts",
+    "eval:promptfoo:voice": "npx playwright test evaluations/promptfoo/voice.eval.ts",
+    "eval:all": "npm run eval:deepeval:conversation && npm run eval:deepeval:voice && npm run eval:ragas:conversation && npm run eval:ragas:voice && npm run eval:promptfoo:conversation && npm run eval:promptfoo:voice",
+    "loadtest:server": "cd load_testing && python mock_server.py",
+    "loadtest": "cd load_testing && locust -f locustfile.py",
+    "loadtest:headless": "cd load_testing && locust -f locustfile.py --headless --users 50 --spawn-rate 5 --run-time 2m"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^24.10.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

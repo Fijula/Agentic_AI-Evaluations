@@ -1,0 +1,50 @@
+# Promptfoo evaluation config for conversation tests
+# Run with: npx promptfoo@latest eval
+
+description: "HighLevel AI Conversation Evaluation with Promptfoo"
+
+providers:
+  - openai:gpt-4:
+      apiKey: ${OPENAI_API_KEY}
+      # Or use a mock provider for testing
+  - custom:
+      id: mock_provider
+      label: Mock HighLevel API
+
+tests:
+  - vars:
+      query: "How much is teeth cleaning?"
+      expectedIntent: "pricing_inquiry"
+      expectedContext: "Teeth Cleaning: $99"
+    assert:
+      - type: contains
+        value: "$99"
+      - type: javascript
+        value: "output.includes('Teeth') || output.includes('cleaning')"
+      - type: cost
+        threshold: 0.01
+    options:
+      temperature: 0.7
+
+  - vars:
+      query: "Book me for Tuesday 2pm"
+      expectedIntent: "book_appointment"
+      expectedContext: "Slot Available: Tuesday 2pm"
+    assert:
+      - type: contains
+        value: "available"
+      - type: javascript
+        value: "output.toLowerCase().includes('tuesday') || output.toLowerCase().includes('2pm')"
+      - type: latency
+        threshold: 2000
+    options:
+      temperature: 0.7
+
+output:
+  file: evaluations/promptfoo/results/conversation-results.json
+
+defaultTest:
+  options:
+    temperature: 0.7
+    max_tokens: 200
+
